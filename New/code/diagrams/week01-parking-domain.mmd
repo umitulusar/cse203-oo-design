@@ -1,0 +1,41 @@
+%% CSE 203 - Week 1 - Campus Parking Management, initial domain model
+%% Kept in the repository next to the code it describes, so a change to one
+%% shows up in the same commit as a change to the other.
+classDiagram
+    class LicensePlate {
+        <<record>>
+        +String value
+    }
+
+    class Vehicle {
+        <<abstract>>
+        +LicensePlate plate
+        +int spacesRequired()*
+        +String toString()
+    }
+
+    class Car {
+        +int spacesRequired() 1
+    }
+
+    class Motorcycle {
+        +int spacesRequired() 1
+    }
+
+    class Minibus {
+        +int spacesRequired() 2
+    }
+
+    class ParkingLevel {
+        -List~Vehicle~ parked
+        +int capacity
+        +int spacesUsed()
+        +int spacesFree()
+        +bool tryAdmit(Vehicle)
+    }
+
+    Vehicle <|-- Car
+    Vehicle <|-- Motorcycle
+    Vehicle <|-- Minibus
+    Vehicle "1" *-- "1" LicensePlate : has
+    ParkingLevel "1" o-- "0..*" Vehicle : holds

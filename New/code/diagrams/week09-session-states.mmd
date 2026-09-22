@@ -1,0 +1,23 @@
+%% CSE 203 - Week 9 - the parking session lifecycle as a state machine.
+%% Every arrow here is a method on ISessionState. Every ABSENT arrow is a
+%% transition that simply does not exist - not one that is guarded by an if.
+stateDiagram-v2
+    [*] --> Parked : vehicle admitted, ticket issued
+
+    Parked --> Paid : pay(amount)
+    Paid --> Exited : exit()
+    Exited --> [*]
+
+    note right of Parked
+        exit() throws.
+        Not "returns false" - there is
+        no legal exit from here.
+    end note
+
+    note right of Paid
+        pay() throws: cannot pay twice.
+    end note
+
+    note right of Exited
+        Terminal. Both transitions throw.
+    end note

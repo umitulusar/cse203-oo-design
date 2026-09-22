@@ -1,0 +1,31 @@
+%% CSE 203 - Week 8 - Observer, before and after.
+%% The arrows are the point: count how many leave the level in each case.
+classDiagram
+    direction TB
+
+    class ChattyLevel {
+        -ConcreteDisplay display
+        -ConcreteLogger logger
+        +boolean tryAdmit(int)
+    }
+    ChattyLevel --> ConcreteDisplay : calls by name
+    ChattyLevel --> ConcreteLogger : calls by name
+    note for ChattyLevel "Two hard-coded collaborators.\nA third means editing this class."
+
+    class MonitoredLevel {
+        -ParkingLevel level
+        +event Changed
+        +boolean tryAdmit(Vehicle)
+    }
+    class OccupancyChanged {
+        <<record>>
+        +String levelName
+        +int spacesUsed
+        +int capacity
+        +int spacesFree()
+        +boolean isFull()
+    }
+
+    MonitoredLevel ..> OccupancyChanged : announces
+    MonitoredLevel "1" o-- "0..*" Subscriber : does not know how many
+    note for MonitoredLevel "Zero named collaborators.\nSubscribers come and go at run time."

@@ -1,0 +1,39 @@
+%% CSE 203 - Week 4 - Strategy, as it appears in the parking system.
+%% Compare with the Gang of Four diagram: TariffBook is the Context,
+%% Tariff is the Strategy, and each tariff class is a ConcreteStrategy.
+classDiagram
+    class Tariff {
+        <<interface>>
+        +String name()
+        +Money priceFor(Duration stay)
+    }
+
+    class HourlyTariff {
+        -Money perHour
+        +Money priceFor(Duration)
+    }
+
+    class DailyCapTariff {
+        -Tariff inner
+        -Money dailyCap
+        +Money priceFor(Duration)
+    }
+
+    class FreeTariff {
+        -String name
+        +Money priceFor(Duration)
+    }
+
+    class TariffBook {
+        -Map~String, Tariff~ tariffs
+        +Money priceFor(String, ParkingSession)
+    }
+
+    Tariff <|.. HourlyTariff
+    Tariff <|.. DailyCapTariff
+    Tariff <|.. FreeTariff
+    TariffBook "1" o-- "0..*" Tariff : offers
+    DailyCapTariff "1" o-- "1" Tariff : wraps
+
+    note for DailyCapTariff "A strategy may be built\nfrom other strategies."
+    note for TariffBook "Knows the interface.\nNames no concrete tariff."

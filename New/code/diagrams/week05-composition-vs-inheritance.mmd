@@ -1,0 +1,38 @@
+%% CSE 203 - Week 5 - the same requirement, modelled two ways.
+%% Left: inheritance, which breaks substitutability.
+%% Right: composition, which does not.
+classDiagram
+    direction LR
+
+    class OpenParkingLevel {
+        +int capacity
+        +boolean tryAdmit(kind)
+    }
+    class MotorcycleOnlyLevel {
+        +boolean tryAdmit(kind)
+    }
+    OpenParkingLevel <|-- MotorcycleOnlyLevel
+    note for MotorcycleOnlyLevel "STRENGTHENS the precondition.\nRefuses a car even when there is room.\nA caller holding the base type is surprised."
+
+    class RestrictedArea {
+        +String description()
+        +int spacesFree()
+        +Optional~String~ refuse(Vehicle)
+        +boolean tryAdmit(Vehicle)
+    }
+    class ParkingLevel {
+        +int capacity
+        +boolean tryAdmit(Vehicle)
+    }
+    class AdmissionPolicy {
+        <<interface>>
+        +String description()
+        +boolean allows(Vehicle)
+    }
+
+    RestrictedArea "1" o-- "1" ParkingLevel : delegates space to
+    RestrictedArea "1" o-- "1" AdmissionPolicy : asks permission of
+    AdmissionPolicy <|.. OpenToAll
+    AdmissionPolicy <|.. OnlyVehiclesOfType
+
+    note for RestrictedArea "Is not a ParkingLevel,\nso nothing can be handed one by mistake.\nPolicy is swappable at run time."

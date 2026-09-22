@@ -1,0 +1,26 @@
+%% CSE 203 - Week 9 - the exit sequence, as a sequence diagram.
+%% A state diagram shows WHICH states exist. A sequence diagram shows WHO talks
+%% to whom, in what order. You need both; they answer different questions.
+sequenceDiagram
+    actor Driver
+    participant T as ExitTerminal
+    participant R as SessionRegistry
+    participant B as TariffBook
+    participant L as SessionLifecycle
+    participant Rc as ReceiptSender
+
+    Driver->>T: insert ticket T0001
+    T->>R: release("T0001")
+    R->>R: close session, measure stay
+    R-->>T: ParkingSession (2h30)
+    T->>B: priceFor("Hourly", session)
+    B-->>T: 60.00 TL
+    T->>L: pay(60.00 TL)
+    L-->>T: state is now Paid
+    T->>Rc: send(ticket, 60.00 TL)
+    T-->>Driver: receipt, barrier opens
+    Driver->>T: drives out
+    T->>L: exit()
+    L-->>T: state is now Exited
+
+    note over L: An exit() before pay() would throw here.<br/>The sequence cannot be reordered by accident.

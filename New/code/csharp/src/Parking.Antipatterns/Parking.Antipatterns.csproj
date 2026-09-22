@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Parking.Antipatterns</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    Deliberately poor designs, kept compiling and under test so that lectures can
+    show the "before" honestly rather than with invented code on a slide.
+    Nothing here is a model to copy. Each type says what is wrong with it.
+  -->
+
+</Project>

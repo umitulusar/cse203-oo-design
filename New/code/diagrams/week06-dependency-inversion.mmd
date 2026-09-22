@@ -1,0 +1,36 @@
+%% CSE 203 - Week 6 - who depends on whom.
+%% Every arrow out of ExitTerminal points at an abstraction, never at a detail.
+%% CarPark is the composition root: the only box that names concrete types.
+flowchart TB
+    subgraph high["High-level policy"]
+        ET["ExitTerminal<br/>knows the SEQUENCE:<br/>release, price, send"]
+    end
+
+    subgraph abs["Abstractions"]
+        CL["IClock"]
+        RS["IReceiptSender"]
+        TR["ITariff"]
+    end
+
+    subgraph low["Details"]
+        SC["SystemClock"]
+        FC["FixedClock<br/>(tests)"]
+        PR["PrintedReceipt"]
+        RR["RecordingReceiptSender<br/>(tests)"]
+        HT["HourlyTariff"]
+        FT["FreeTariff"]
+    end
+
+    ET --> CL
+    ET --> RS
+    ET --> TR
+
+    SC -.implements.-> CL
+    FC -.implements.-> CL
+    PR -.implements.-> RS
+    RR -.implements.-> RS
+    HT -.implements.-> TR
+    FT -.implements.-> TR
+
+    CR["CarPark<br/>composition root:<br/>the ONLY place that says new SystemClock()"]
+    CR -.builds.-> ET

@@ -1,0 +1,38 @@
+%% CSE 203 - Week 2 - the domain model derived from the use cases.
+%% Every class here is a noun someone said out loud in the Week 2 conversation.
+classDiagram
+    class Ticket {
+        <<record>>
+        +String number
+        +LicensePlate plate
+        +Instant issuedAt
+    }
+
+    class ParkingSession {
+        +Ticket ticket
+        +Vehicle vehicle
+        +Instant entryTime()
+        +boolean isOpen()
+        +Duration close(Instant)
+        +Duration stay()
+    }
+
+    class Vehicle {
+        <<abstract>>
+        +LicensePlate plate
+        +int spacesRequired()*
+    }
+
+    class ParkingLevel {
+        +int capacity
+        +int spacesUsed()
+        +boolean tryAdmit(Vehicle)
+    }
+
+    ParkingSession "1" *-- "1" Ticket : issued
+    ParkingSession "1" --> "1" Vehicle : for
+    Ticket "1" --> "1" LicensePlate : identifies
+    ParkingLevel "1" o-- "0..*" Vehicle : holds
+    Vehicle <|-- Car
+    Vehicle <|-- Motorcycle
+    Vehicle <|-- Minibus

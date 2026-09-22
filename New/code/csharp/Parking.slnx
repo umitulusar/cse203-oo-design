@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Parking.Antipatterns/Parking.Antipatterns.csproj" />
+    <Project Path="src/Parking.Domain/Parking.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Parking.Domain.Tests/Parking.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

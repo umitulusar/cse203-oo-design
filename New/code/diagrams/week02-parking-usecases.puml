@@ -1,0 +1,46 @@
+' CSE 203 - Week 2 - Campus Parking Management, use case diagram
+'
+' PlantUML rather than Mermaid here: Mermaid has no native use case diagram, and
+' faking one with a flowchart loses the actor/boundary notation that carries the
+' meaning. Use the tool that has the diagram you need.
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Driver" as driver
+actor "Staff Member" as staff
+actor "Parking Officer" as officer
+actor "Billing System" as billing
+
+rectangle "Campus Parking Management" {
+  usecase "Enter the car park"        as UC1
+  usecase "Take a ticket"             as UC2
+  usecase "Park in a bay"             as UC3
+  usecase "Pay for the stay"          as UC4
+  usecase "Leave the car park"        as UC5
+  usecase "Check occupancy"           as UC6
+  usecase "Apply a staff exemption"   as UC7
+  usecase "Report a full level"       as UC8
+}
+
+driver  --> UC1
+driver  --> UC3
+driver  --> UC4
+driver  --> UC5
+staff   --> UC1
+staff   --> UC5
+officer --> UC6
+officer --> UC8
+
+UC1 ..> UC2 : <<include>>
+UC5 ..> UC4 : <<include>>
+UC4 ..> UC7 : <<extend>>
+UC4 --> billing
+
+note bottom of UC7
+  Extend, not include: most drivers pay.
+  The exemption is the exception, and the
+  main path must still read cleanly without it.
+end note
+@enduml
